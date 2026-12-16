@@ -1,12 +1,21 @@
-def invert_dict(d: dict) -> dict:
-    # Проходим по уникальным значениям исходного словаря,
-    # для каждого собираем список подходящих ключей.
-    return {v: [k for k, val in d.items() if val == v] for v in set(d.values())}
+def prime_generator():
+    """Бесконечный генератор простых чисел."""
+    num = 2
+    while True:
+        is_prime = True
+        # Проверяем делители до корня из числа
+        for divisor in range(2, int(num**0.5) + 1):
+            if num % divisor == 0:
+                is_prime = False
+                break
+        if is_prime:
+            yield num
+        num += 1
 
 
-# Пример использования
-original = {"a": 1, "b": 2, "c": 1, "d": 3}
-inverted = invert_dict(original)
+# Получаем первые 20 простых чисел
+gen = prime_generator()
+first_20_primes = [next(gen) for _ in range(20)]
 
-print("Исходный словарь:", original)
-print("Инвертированный: ", inverted)
+print("Первые 20 простых чисел:")
+print(first_20_primes)
