@@ -1,21 +1,16 @@
-def prime_generator():
-    """Бесконечный генератор простых чисел."""
-    num = 2
-    while True:
-        is_prime = True
-        # Проверяем делители до корня из числа
-        for divisor in range(2, int(num**0.5) + 1):
-            if num % divisor == 0:
-                is_prime = False
-                break
-        if is_prime:
-            yield num
-        num += 1
+unique_ips = set()      # множество для уникальных IP
+count_200 = {}          # словарь для подсчёта статусов 200
 
+with open("logs.txt", "r", encoding="utf-8") as file:
+    for line in file:
+        ip, status = line.split()   # делим строку на две части по пробелу
+        ip = ip[1:-1]               # убираем скобки [ ] у IP
+        status = status[1:-1]       # убираем скобки [ ] у статуса
 
-# Получаем первые 20 простых чисел
-gen = prime_generator()
-first_20_primes = [next(gen) for _ in range(20)]
+        unique_ips.add(ip)          # добавляем IP в множество (дубликаты сами отсеются)
 
-print("Первые 20 простых чисел:")
-print(first_20_primes)
+        if status == "200":
+            count_200[ip] = count_200.get(ip, 0) + 1  # увеличиваем счётчик для этого IP
+
+print("Уникальные IP:", unique_ips)
+print("Количество запросов 200:", count_200)
